@@ -2,11 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { Geist } from 'next/font/google';
 import './globals.css';
 import {
-  SINGLE_PRICE,
-  BUNDLE_2_PRICE,
-  BUNDLE_6_PRICE,
   SUBSCRIPTION_PRICE,
-  SHIPPING,
   formatYen,
 } from '@/lib/prices';
 
@@ -203,125 +199,6 @@ export default function RootLayout({
     ],
   };
 
-  const shippingDetailsPaid = {
-    '@type': 'OfferShippingDetails',
-    shippingRate: {
-      '@type': 'MonetaryAmount',
-      value: String(SHIPPING),
-      currency: 'JPY',
-    },
-    shippingDestination: {
-      '@type': 'DefinedRegion',
-      addressCountry: 'JP',
-    },
-    deliveryTime: {
-      '@type': 'ShippingDeliveryTime',
-      handlingTime: { '@type': 'QuantitativeValue', minValue: 1, maxValue: 2, unitCode: 'DAY' },
-      transitTime: { '@type': 'QuantitativeValue', minValue: 1, maxValue: 3, unitCode: 'DAY' },
-    },
-  };
-
-  const shippingDetailsFree = {
-    '@type': 'OfferShippingDetails',
-    shippingRate: { '@type': 'MonetaryAmount', value: '0', currency: 'JPY' },
-    shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'JP' },
-    deliveryTime: {
-      '@type': 'ShippingDeliveryTime',
-      handlingTime: { '@type': 'QuantitativeValue', minValue: 1, maxValue: 2, unitCode: 'DAY' },
-      transitTime: { '@type': 'QuantitativeValue', minValue: 1, maxValue: 3, unitCode: 'DAY' },
-    },
-  };
-
-  const merchantReturnPolicy = {
-    '@type': 'MerchantReturnPolicy',
-    applicableCountry: 'JP',
-    returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
-    merchantReturnDays: 30,
-    returnMethod: 'https://schema.org/ReturnByMail',
-    returnFees: 'https://schema.org/FreeReturn',
-  };
-
-  const priceValidUntil = `${new Date().getUTCFullYear() + 1}-12-31`;
-
-  const productJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'Product',
-    '@id': `${SITE_URL}/#product`,
-    name: 'ココペリ シリカウォーター',
-    description:
-      '犬・猫のための動物用栄養補助食品。高濃度の水溶性ケイ素10,000mg/Lを含むシンプル処方のケイ素濃縮液。シリンジで投与できる液体タイプ。',
-    brand: { '@type': 'Brand', name: 'ココペリ' },
-    manufacturer: {
-      '@type': 'Organization',
-      name: 'カムトゥル（Come true）',
-      url: 'https://kokopelli-ec.vercel.app/',
-    },
-    category: 'Pet Supplies > Nutritional Supplement',
-    image: [OG_IMAGE_FALLBACK],
-    url: SITE_URL,
-    offers: {
-      '@type': 'AggregateOffer',
-      priceCurrency: 'JPY',
-      lowPrice: String(SINGLE_PRICE),
-      highPrice: String(BUNDLE_6_PRICE),
-      offerCount: 4,
-      offers: [
-        {
-          '@type': 'Offer',
-          name: 'お試し1本',
-          price: String(SINGLE_PRICE),
-          priceCurrency: 'JPY',
-          priceValidUntil,
-          availability: 'https://schema.org/InStock',
-          url: SITE_URL,
-          itemCondition: 'https://schema.org/NewCondition',
-          seller: { '@type': 'Organization', name: 'カムトゥル（Come true）' },
-          shippingDetails: shippingDetailsPaid,
-          hasMerchantReturnPolicy: merchantReturnPolicy,
-        },
-        {
-          '@type': 'Offer',
-          name: '2本セット（送料無料）',
-          price: String(BUNDLE_2_PRICE),
-          priceCurrency: 'JPY',
-          priceValidUntil,
-          availability: 'https://schema.org/InStock',
-          url: SITE_URL,
-          itemCondition: 'https://schema.org/NewCondition',
-          seller: { '@type': 'Organization', name: 'カムトゥル（Come true）' },
-          shippingDetails: shippingDetailsFree,
-          hasMerchantReturnPolicy: merchantReturnPolicy,
-        },
-        {
-          '@type': 'Offer',
-          name: '6本セット 5+1（送料無料）',
-          price: String(BUNDLE_6_PRICE),
-          priceCurrency: 'JPY',
-          priceValidUntil,
-          availability: 'https://schema.org/InStock',
-          url: SITE_URL,
-          itemCondition: 'https://schema.org/NewCondition',
-          seller: { '@type': 'Organization', name: 'カムトゥル（Come true）' },
-          shippingDetails: shippingDetailsFree,
-          hasMerchantReturnPolicy: merchantReturnPolicy,
-        },
-        {
-          '@type': 'Offer',
-          name: '定期便 2本/月（送料無料）',
-          price: String(SUBSCRIPTION_PRICE),
-          priceCurrency: 'JPY',
-          priceValidUntil,
-          availability: 'https://schema.org/InStock',
-          url: SITE_URL,
-          itemCondition: 'https://schema.org/NewCondition',
-          seller: { '@type': 'Organization', name: 'カムトゥル（Come true）' },
-          shippingDetails: shippingDetailsFree,
-          hasMerchantReturnPolicy: merchantReturnPolicy,
-        },
-      ],
-    },
-  };
-
   const breadcrumbJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -419,11 +296,6 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
-        />
-        {/* 構造化データ — Product (AggregateOffer) */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
         />
         {/* 構造化データ — BreadcrumbList */}
         <script
