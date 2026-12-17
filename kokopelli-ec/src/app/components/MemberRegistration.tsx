@@ -9,6 +9,8 @@ const FALLBACK_COUPON = 'COMEBACK500';
 
 export default function MemberRegistration() {
   const [email, setEmail] = useState('');
+  const [newsletterOptIn, setNewsletterOptIn] = useState(false);
+  const [newsletterSaved, setNewsletterSaved] = useState(false);
   const [status, setStatus] = useState<Status>('idle');
   const [errorMessage, setErrorMessage] = useState('');
   const [couponCode, setCouponCode] = useState(FALLBACK_COUPON);
@@ -30,7 +32,7 @@ export default function MemberRegistration() {
       const res = await fetch('/api/member/register', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email }),
+        body: JSON.stringify({ email, newsletterOptIn }),
       });
 
       if (!res.ok) {
@@ -44,6 +46,7 @@ export default function MemberRegistration() {
       if (typeof data.emailSent === 'boolean') {
         setEmailSent(data.emailSent);
       }
+      setNewsletterSaved(data.newsletterSaved === true);
       setStatus('success');
     } catch (err) {
       setErrorMessage(err instanceof Error ? err.message : '送信に失敗しました');
@@ -110,6 +113,11 @@ export default function MemberRegistration() {
             ? '同じクーポンをご登録のメールアドレス宛にもお送りしました。届かない場合は迷惑メールフォルダもご確認ください。'
             : 'このクーポンコードを忘れずにお控えください。'}
         </p>
+        {newsletterOptIn ? (
+          <p role="status" className="mt-3 text-sm text-slate-700">
+            {newsletterSaved ? '商品・キャンペーンのお知らせを受け取る設定にしました。' : 'お知らせの受信設定は保存できませんでした。クーポンはそのままお使いいただけます。'}
+          </p>
+        ) : null}
       </div>
     );
   }
@@ -136,6 +144,18 @@ export default function MemberRegistration() {
         />
       </div>
 
+      <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
+        <label htmlFor="member-newsletter" className="flex min-h-[44px] items-start gap-3 text-sm font-semibold leading-6 text-slate-800">
+          <input id="member-newsletter" type="checkbox" checked={newsletterOptIn}
+            onChange={(e) => setNewsletterOptIn(e.target.checked)} disabled={status === 'submitting'}
+            aria-describedby="member-newsletter-terms" className="mt-1 h-5 w-5 shrink-0 accent-[#1c3d31]" />
+          ココペリの商品・キャンペーンのお知らせをメールで受け取る（任意）
+        </label>
+        <p id="member-newsletter-terms" className="mt-1 text-xs leading-6 text-slate-700">
+          チェックしなくても登録・クーポンの受け取りができます。配信停止は届いたメールへの返信で依頼できます。<a href="/privacy" className="ml-1 underline">プライバシーポリシー</a>
+        </p>
+      </div>
+
       {status === 'error' && <p className="text-sm text-red-600">{errorMessage}</p>}
 
       <button
@@ -146,7 +166,7 @@ export default function MemberRegistration() {
         {status === 'submitting' ? '送信中…' : '無料で登録して500円OFFを受け取る'}
       </button>
 
-      <p className="text-xs text-slate-400 text-center">登録は無料・いつでも配信停止できます。</p>
+      <p className="text-xs text-slate-600 text-center">ご登録は無料です。</p>
     </form>
   );
 }
