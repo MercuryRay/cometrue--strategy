@@ -20,14 +20,22 @@ const WELCOME_COUPON_CODE = process.env.MEMBER_WELCOME_PROMO_CODE || 'COMEBACK50
  */
 export async function POST(req: NextRequest) {
   try {
-    const { email, name } = await req.json();
+    const { email, name, newsletterOptIn } = await req.json();
 
     if (!email || typeof email !== 'string' || !email.includes('@')) {
       return NextResponse.json({ error: 'メールアドレスを入力してください' }, { status: 400 });
     }
     const customerName: string = typeof name === 'string' ? name.trim() : '';
 
-    // ── Stripe customer を find-or-create して購読者として記録（CRM 連携用）──
+    // クーポン申込と広告配信の明示同意を分離する。旧来のフラグだけでは配信対象にしない。
+    let newsletterSaved = false;
+    const newsletterConsent: Record<string, string> = newsletterOptIn === true ? {
+      newsletter_opt_in: 'true',
+      newsletter_consent_at: new Date().toISOString(),
+      newsletter_consent_version: '2026-12-17-member-checkbox-v1',
+    } : {};
+
+    // ── Stripe customer を find-or-create して記録（CRM 連携用）──
     // Stripe 側の失敗は致命としない。クーポンメールの配信を最優先する。
     const secretKey = process.env.STRIPE_SECRET_KEY;
     if (secretKey) {
@@ -42,19 +50,15 @@ export async function POST(req: NextRequest) {
             ...(customerName ? { name: customerName } : {}),
             metadata: {
               member_since: new Date().toISOString(),
-              newsletter_opt_in: 'true',
               source: 'kokopelli-ec',
+              ...newsletterConsent,
             },
           });
-        } else {
-          // 既存顧客には購読フラグだけ補記。first_trial_used 等の購入関連は触らない。
-          const c = existing.data[0];
-          if (c.metadata?.newsletter_opt_in !== 'true') {
-            await stripe.customers.update(c.id, {
-              metadata: { ...c.metadata, newsletter_opt_in: 'true' },
-            });
-          }
+        } else if (newsletterOptIn === true) {
+          // 新たな明示同意のみ記録。チェックしなければ既存の設定を変えない。
+          await stripe.customers.update(existing.data[0].id, { metadata: newsletterConsent });
         }
+        newsletterSaved = newsletterOptIn === true;
       } catch (e) {
         console.error('[member/register] Stripe customer upsert 失敗:', e);
       }
@@ -79,6 +83,7 @@ export async function POST(req: NextRequest) {
       ok: true,
       couponCode: WELCOME_COUPON_CODE,
       emailSent,
+      newsletterSaved,
     });
   } catch (error: unknown) {
     console.error('Member registration error:', error);
