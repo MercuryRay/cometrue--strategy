@@ -74,9 +74,9 @@ function CheckoutContent() {
     set: {
       name: '2本セット',
       price: BUNDLE_2_PRICE,
-      desc: '一番人気！送料無料でおトク',
+      desc: '30mLを2本・送料込み',
       bottles: 2,
-      badge: '人気No.1',
+      badge: 'まとめ買い',
       badgeColor: 'bg-amber-600',
       perBottle: PER_BOTTLE_BUNDLE_2,
       shipping: '送料無料',
@@ -227,7 +227,7 @@ function CheckoutContent() {
             <div>
               <p className="font-bold text-amber-900 text-sm">30日間返金保証付き</p>
               <p className="text-xs text-amber-800">
-                合わなかった場合は30日以内なら全額返金（条件あり）
+                商品到着後30日以内の返金申請が可能です。<Link href="/tokushoho" className="ml-1 font-bold underline underline-offset-2">申請方法・条件</Link>
               </p>
             </div>
           </div>
@@ -540,14 +540,14 @@ function CheckoutContent() {
 
           {/* 安心ポイント */}
           <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm mb-6">
-            <p className="font-bold text-slate-800 text-sm mb-3">安心してご注文いただけます</p>
+            <p className="font-bold text-slate-800 text-sm mb-3">お届け・返品・お問い合わせ</p>
             <ul className="space-y-2 text-sm text-slate-700">
               <li className="flex items-start gap-2">
                 <span className="text-amber-600 shrink-0" aria-hidden="true">
                   ✓
                 </span>
                 <span>
-                  <strong>動物病院での導入実績</strong> — 獣医師が臨床現場で使用
+                  <strong>発送</strong>：ご注文確認後、3〜5営業日以内に発送します。
                 </span>
               </li>
               <li className="flex items-start gap-2">
@@ -555,7 +555,7 @@ function CheckoutContent() {
                   ✓
                 </span>
                 <span>
-                  <strong>学会で症例報告済み</strong> — 学術的に報告に値する製品
+                  <strong>返品・返金</strong>：<Link href="/tokushoho" className="font-bold text-amber-800 underline underline-offset-2">申請方法と条件を確認する</Link>
                 </span>
               </li>
               <li className="flex items-start gap-2">
