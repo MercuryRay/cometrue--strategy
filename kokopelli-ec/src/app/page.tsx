@@ -41,6 +41,7 @@ const questions = [
 const product = {
   '@context': 'https://schema.org',
   '@type': 'Product',
+  '@id': origin + '/#product',
   name: 'ココペリ 犬・猫用動物用栄養補助食品 30mL',
   image: [origin + '/images/image-4.webp', origin + '/images/image-11.webp'],
   description: '原材料は水とケイ素。犬・猫用の動物用栄養補助食品。内容量30mL。',
@@ -74,7 +75,7 @@ export default function Home() {
           <Link href={trialHref} className={soft + ' min-h-[44px] px-4 py-2'}>単品を買う <span aria-hidden="true" className="ml-2">↗</span></Link>
         </div>
       </header>
-      <main id="main">
+      <div id="main">
         <section aria-labelledby="hero-title" className={edge + ' grid gap-7 py-9 sm:py-14 lg:grid-cols-[0.93fr_1.07fr] lg:items-center lg:gap-14 lg:py-20'}>
           <div>
             <p className={label}>KOKOPELLI / DOG &amp; CAT</p>
@@ -185,7 +186,7 @@ export default function Home() {
             <div className="py-3"><MemberRegistration /></div>
           </details>
         </section>
-      </main>
+      </div>
       <footer className="border-t border-[#d7dcd0]">
         <div className={edge + ' flex flex-wrap items-start justify-between gap-5 py-8 text-xs leading-6 text-[#44564b]'}>
           <div><p className="font-bold text-[#193028]">ココペリ公式ストア</p><p>販売：カムトゥル（Come true）</p></div>
