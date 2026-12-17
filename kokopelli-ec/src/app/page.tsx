@@ -78,21 +78,21 @@ export default function Home() {
       <div id="main">
         <section aria-labelledby="hero-title" className={edge + ' grid gap-7 py-9 sm:py-14 lg:grid-cols-[0.93fr_1.07fr] lg:items-center lg:gap-14 lg:py-20'}>
           <div>
-            <p className={label}>KOKOPELLI / DOG &amp; CAT</p>
+            <p className={label}>犬・猫用の栄養補助食品</p>
             <h1 id="hero-title" className="mt-4 text-[clamp(2.15rem,5.1vw,4.15rem)] font-bold leading-[1.12] tracking-[-0.065em]">
               犬と猫のための<br />水溶性ケイ素<span className="text-[#52775b]">。</span>
             </h1>
             <p className="mt-5 max-w-[31rem] text-[15px] leading-7 text-[#44564b] sm:text-base">ココペリは、水とケイ素を原材料とした犬・猫用の動物用栄養補助食品です。まずは30mLを1本から。</p>
             <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1">
               <span className="text-3xl font-bold tabular-nums">{formatYen(trialTotal)}</span>
-              <span className="text-xs font-semibold text-[#44564b]">1本・送料／税込</span>
+              <span className="text-xs font-semibold text-[#44564b]">1本・税込・送料込み</span>
             </div>
             <p className="mt-1 text-xs leading-6 text-[#536358]">商品代 {formatYen(SINGLE_PRICE)} ＋ 送料 {formatYen(SHIPPING)}</p>
             <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3">
               <Link href={trialHref} className={buy + ' w-full sm:w-auto'}>1本だけ購入する <span aria-hidden="true">↗</span></Link>
               <a href="#buy" className="text-sm font-bold underline decoration-[#7d8e7c] underline-offset-4">セット・定期便を見る</a>
             </div>
-            <p className="mt-4 text-xs leading-6 text-[#536358]">単品は定期契約なし。ご注文確認後、3〜5営業日以内に発送。</p>
+            <p className="mt-4 text-xs leading-6 text-[#536358]">単品は1回のみ。定期購入にはなりません。</p>
           </div>
           <figure className="relative isolate overflow-hidden rounded-[2rem] bg-[#dce8d7]">
             <div className="relative aspect-[1.25] sm:aspect-[1.38] lg:aspect-[1.17]">
@@ -111,11 +111,18 @@ export default function Home() {
             <figcaption className="absolute bottom-3 left-3 rounded-full bg-[#193028] px-2.5 py-1 text-[10px] text-white sm:bottom-5 sm:left-5">犬と飼い主のイメージ</figcaption>
           </figure>
         </section>
+        <aside aria-label="お届けと返品のご案内" className={edge + ' pb-9 sm:pb-12'}>
+          <div className="grid gap-px overflow-hidden rounded-2xl border border-[#d7dcd0] bg-[#d7dcd0] sm:grid-cols-3">
+            <div className="bg-[#fffef7] px-5 py-3.5"><p className="text-xs text-[#426653]">製造</p><p className="mt-1 text-sm font-bold">宮崎県都城市で製造</p></div>
+            <div className="bg-[#fffef7] px-5 py-3.5"><p className="text-xs text-[#426653]">日本国内へのお届け</p><p className="mt-1 text-sm font-bold">ご注文確認後、3〜5営業日以内に発送</p></div>
+            <div className="bg-[#fffef7] px-5 py-3.5"><p className="text-xs text-[#426653]">返品・返金</p><Link href="/tokushoho" className="mt-1 inline-flex min-h-[24px] items-center text-sm font-bold underline underline-offset-4">到着後30日以内・条件を確認</Link></div>
+          </div>
+        </aside>
         <section id="product" aria-labelledby="product-title" className="scroll-mt-8 border-y border-[#d7dcd0] bg-[#ecf0e6]">
           <div className={edge + ' grid items-center gap-8 py-12 sm:py-16 lg:grid-cols-[1.1fr_.9fr] lg:gap-16'}>
             <div>
-              <p className={label}>01 / PRODUCT</p>
-              <h2 id="product-title" className="mt-3 text-3xl leading-tight font-bold tracking-tight sm:text-4xl">買う前に、知っておきたいこと。</h2>
+              <p className={label}>01　商品について</p>
+              <h2 id="product-title" className="mt-3 text-3xl leading-tight font-bold tracking-tight sm:text-4xl">ココペリの商品情報</h2>
               <dl className="mt-6 divide-y divide-[#cbd5c7] border-y border-[#cbd5c7] text-sm leading-6">
                 {[
                   ['対象', '犬・猫'],
@@ -136,13 +143,13 @@ export default function Home() {
               <a href="/images/image-11.webp" className="relative block h-56 overflow-hidden rounded-xl bg-white focus-visible:outline-2 focus-visible:outline-offset-4 sm:h-64" aria-label="原材料と給与方法のパッケージ画像を拡大">
                 <Image src="/images/image-11.webp" alt="ココペリの外箱に記載された原材料・給与方法" fill sizes="(min-width: 1024px) 470px, 90vw" className="object-contain" />
               </a>
-              <figcaption className="mt-4 text-center text-xs font-semibold text-[#44564b]">パッケージ表示を見る。画像を押すと拡大できます。</figcaption>
+              <figcaption className="mt-4 text-center text-xs font-semibold text-[#44564b]">外箱の成分・給与方法を見る（画像を押すと拡大）</figcaption>
             </figure>
           </div>
         </section>
         <section id="buy" aria-labelledby="buy-title" className={edge + ' scroll-mt-8 py-14 sm:py-20'}>
-          <p className={label}>02 / SHOP</p>
-          <h2 id="buy-title" className="mt-3 text-3xl leading-tight font-bold tracking-tight sm:text-4xl">ご注文方法を選ぶ</h2>
+          <p className={label}>02　ご注文</p>
+          <h2 id="buy-title" className="mt-3 text-3xl leading-tight font-bold tracking-tight sm:text-4xl">セット・定期便も選べます</h2>
           <div className="mt-7 rounded-[1.8rem] bg-[#19382c] px-6 py-6 text-white sm:flex sm:items-center sm:justify-between sm:gap-8 sm:p-8">
             <div>
               <p className="text-xs font-semibold tracking-wider text-[#c6ddc8]">1回のみ・定期契約なし</p>
@@ -165,7 +172,7 @@ export default function Home() {
         </section>
         <section id="faq" aria-labelledby="faq-title" className="scroll-mt-8 border-y border-[#d7dcd0] bg-[#ecf0e6]">
           <div className={edge + ' grid gap-7 py-12 sm:py-16 lg:grid-cols-[.62fr_1fr] lg:gap-14'}>
-            <div><p className={label}>03 / FAQ</p><h2 id="faq-title" className="mt-3 text-3xl leading-tight font-bold tracking-tight sm:text-4xl">よくある質問</h2><a href={lineHref} className="mt-5 inline-flex min-h-[44px] items-center text-sm font-bold underline underline-offset-4">公式LINEで問い合わせる</a></div>
+            <div><p className={label}>03　ご購入前に</p><h2 id="faq-title" className="mt-3 text-3xl leading-tight font-bold tracking-tight sm:text-4xl">よくある質問</h2><a href={lineHref} className="mt-5 inline-flex min-h-[44px] items-center text-sm font-bold underline underline-offset-4">公式LINEで問い合わせる</a></div>
             <div className="space-y-3">
               {questions.map(([q, answer]) => (
                 <details key={q} className="rounded-xl border border-[#d7dcd0] bg-[#fffef7] px-4 py-1 sm:px-5">
