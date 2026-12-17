@@ -373,6 +373,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
           )}
 
           {/* CTA */}
+          {slug !== 'inu-silica-water-merit' && (
           <div className="mt-12 p-6 bg-amber-50 rounded-xl text-center border border-amber-200">
             <p className="text-lg font-bold text-gray-900 mb-2">愛犬・愛猫の健康維持に</p>
             <p className="text-gray-600 mb-1">
@@ -408,6 +409,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
               </span>
             </div>
           </div>
+          )}
 
           {/* 関連記事 */}
           {relatedArticles.length > 0 && (
