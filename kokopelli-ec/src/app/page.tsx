@@ -86,14 +86,14 @@ export const metadata: Metadata = {
 function CTAButton({
   size = 'lg',
   label,
-  plan = 'set',
+  plan = 'trial',
 }: {
   size?: 'lg' | 'md';
   label?: string;
   plan?: 'trial' | 'set' | 'bulk' | 'subscription';
 }) {
   const cls = size === 'lg' ? 'px-10 py-5 text-lg md:text-xl' : 'px-8 py-4 text-base md:text-lg';
-  const text = label ?? `2本セット ${formatYen(BUNDLE_2_PRICE)}（送料無料）で始める →`;
+  const text = label ?? `1本だけ購入 ${formatYen(SINGLE_PRICE + SHIPPING)}（送料・税込）→`;
   return (
     <div className="flex flex-col items-center">
       <MagneticButton>
@@ -192,7 +192,7 @@ export default function Home() {
               マイページ
             </Link>
             <Link
-              href="/checkout"
+              href="/checkout?plan=trial"
               className="bg-gradient-to-r from-slate-800 to-slate-700 text-white px-6 py-2.5 rounded-full font-bold text-sm shadow-lg hover:shadow-xl transition-all hover:-translate-y-0.5"
             >
               購入する
