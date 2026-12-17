@@ -14,6 +14,7 @@ import {
   PER_BOTTLE_BUNDLE_6,
   PER_BOTTLE_SUBSCRIPTION,
   REFERRAL_DISCOUNT,
+  SHIPPING,
   formatYen,
 } from '@/lib/prices';
 
@@ -27,7 +28,7 @@ type WindowWithTrackers = Window & {
 
 function CheckoutContent() {
   const searchParams = useSearchParams();
-  const [selectedPlan, setSelectedPlan] = useState<Plan>('set');
+  const [selectedPlan, setSelectedPlan] = useState<Plan>('trial');
   const [loading, setLoading] = useState(false);
   const [referralCode, setReferralCode] = useState('');
   const [checkoutError, setCheckoutError] = useState<string | null>(null);
@@ -68,7 +69,7 @@ function CheckoutContent() {
       badge: '初めての方に',
       badgeColor: 'bg-slate-700',
       perBottle: SINGLE_PRICE,
-      shipping: '別途送料あり',
+      shipping: `送料 ${formatYen(SHIPPING)}`,
     },
     set: {
       name: '2本セット',
@@ -104,6 +105,7 @@ function CheckoutContent() {
 
   const plan = plans[selectedPlan];
   const total = plan.price;
+  const checkoutTotal = total + (selectedPlan === 'trial' ? SHIPPING : 0);
 
   const getCookie = (name: string): string | null => {
     if (typeof document === 'undefined') return null;
@@ -326,12 +328,12 @@ function CheckoutContent() {
                   <div>
                     <span className="text-xs text-slate-500">送料</span>
                     {selectedPlan === 'trial' ? (
-                      <span className="text-xs font-bold text-slate-700 ml-1">別途</span>
+                      <span className="text-xs font-bold text-slate-700 ml-1">{formatYen(SHIPPING)}</span>
                     ) : (
                       <span className="text-xs font-bold text-amber-700 ml-1">無料</span>
                     )}
                   </div>
-                  <p className="text-lg font-black text-slate-800">{formatYen(total)}</p>
+                  <p className="text-lg font-black text-slate-800">{formatYen(checkoutTotal)}<span className="ml-1 text-xs font-normal">送料・税込</span></p>
                 </div>
               </div>
             </div>
@@ -412,7 +414,7 @@ function CheckoutContent() {
               ? '処理中...'
               : selectedPlan === 'subscription'
                 ? `定期便を申し込む — ${formatYen(total)}/月`
-                : `${formatYen(total)} で購入する`}
+                : `Stripeへ進む（${formatYen(checkoutTotal)}）`}
           </button>
           {/* 決済方法プレビュー — Apple Pay / Google Pay 対応で離脱防止 */}
           <div className="flex flex-wrap items-center justify-center gap-2 mb-2">
@@ -612,7 +614,7 @@ function CheckoutContent() {
           <div className="shrink-0">
             <p className="text-[10px] text-amber-600 font-bold leading-none">{plan.badge}</p>
             <p className="text-lg font-black text-slate-800 leading-tight">
-              {formatYen(total)}
+              {formatYen(checkoutTotal)}
               <span className="text-[10px] font-normal text-gray-400 ml-1">
                 {selectedPlan === 'subscription' ? '/月' : `/${plan.bottles}本`}
               </span>
@@ -627,7 +629,7 @@ function CheckoutContent() {
               ? '処理中...'
               : selectedPlan === 'subscription'
                 ? '定期便を申し込む →'
-                : '今すぐ購入する →'}
+                : 'Stripeへ進む →'}
           </button>
         </div>
       </div>
